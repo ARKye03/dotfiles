@@ -20,14 +20,11 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.layout("swapwithmaster master"))
 hl.bind(mainMod .. " + N",         hl.dsp.layout("cyclenext"))
 
 ------------------------------------------------------------------- SCREENSHOTS
-hl.bind("Print",                       hl.dsp.exec_cmd("~/.dotfiles/scripts/screenshots region"))
-hl.bind(mainMod .. " + Print",         hl.dsp.exec_cmd("~/.dotfiles/scripts/screenshots full"))
-hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("~/.dotfiles/scripts/screenshots window"))
 hl.bind(mainMod .. " + Q",             hl.dsp.exec_cmd("~/.dotfiles/scripts/screenshots aspect"))
 
-------------------------------------------------------------- WALLPAPERS (wbg)
-hl.bind(mainMod .. " + U",         hl.dsp.exec_cmd("~/.dotfiles/scripts/wbg next"))
-hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("~/.dotfiles/scripts/wbg previous"))
+------------------------------------------------------------- WALLPAPERS (marka-wall)
+hl.bind(mainMod .. " + U",         hl.dsp.exec_cmd("~/.local/bin/marka-wall next"))
+hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("~/.local/bin/marka-wall prev"))
 
 ----------------------------------------------------------------- HYPR ECOSYSTEM
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("/usr/bin/uwsm app -- hyprpicker -a"))
@@ -46,15 +43,6 @@ hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd([[nu -c "let class = (hyprctl
 
 -- Quit the session
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("uwsm stop"))
-
--------------------------------------------------------------- VOLUME (repeat)
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("/usr/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle & ~/.local/bin/marka -r change_volume"),        { repeating = true })
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("/usr/bin/wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ & ~/.local/bin/marka -r change_volume"),  { repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("/usr/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- & ~/.local/bin/marka -r change_volume"),       { repeating = true })
-
----------------------------------------------------------- BRIGHTNESS (repeat)
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set +10% & ~/.local/bin/marka -r change_brightness"), { repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%- & ~/.local/bin/marka -r change_brightness"), { repeating = true })
 
 ------------------------------------------------------------------- MEDIA KEYS
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("/usr/bin/playerctl play-pause"))

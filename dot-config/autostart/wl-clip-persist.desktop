@@ -7,3 +7,4 @@ Type=Application
 NoDisplay=true
 NotShowIn=KDE;GNOME;
 X-GNOME-UsesNotifications=true
+Hidden=true
