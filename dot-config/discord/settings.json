@@ -6,10 +6,11 @@
   "IS_MINIMIZED": false,
   "BACKGROUND_COLOR": "#121214",
   "WINDOW_BOUNDS": {
-    "x": 0,
-    "y": 0,
-    "width": 1904,
-    "height": 1017
+    "x": 16,
+    "y": 10,
+    "width": 1910,
+    "height": 1030
   },
-  "SKIP_HOST_UPDATE": true
+  "SKIP_HOST_UPDATE": true,
+  "openH264Enabled": true
 }

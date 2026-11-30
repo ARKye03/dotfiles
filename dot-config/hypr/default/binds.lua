@@ -26,10 +26,6 @@ hl.bind(mainMod .. " + Q",             hl.dsp.exec_cmd("~/.dotfiles/scripts/scre
 hl.bind(mainMod .. " + U",         hl.dsp.exec_cmd("~/.local/bin/marka-wall next"))
 hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("~/.local/bin/marka-wall prev"))
 
------------------------------------------------------------------ HYPR ECOSYSTEM
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("/usr/bin/uwsm app -- hyprpicker -a"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("/usr/bin/uwsm app -- hyprlock"))
-
 ----------------------------------------------------------------- WINDOW CONTROL
 hl.bind(mainMod .. " + C",     hl.dsp.window.close())
 hl.bind(mainMod .. " + J",     hl.dsp.window.pseudo())

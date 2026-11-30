@@ -7,6 +7,8 @@ hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("~/.local/bin/marka -t runner"),       
 hl.bind("SUPER + X",     hl.dsp.exec_cmd("~/.local/bin/marka -t powermenu"),          { release = true })
 hl.bind("SUPER + V",     hl.dsp.exec_cmd("~/.local/bin/marka toggle clipboard"),      { release = true })
 hl.bind("Caps_Lock",     hl.dsp.exec_cmd("~/.local/bin/marka osd capslock"),          { release = true, locked = true })
+hl.bind("SUPER + L",     hl.dsp.exec_cmd("~/.local/bin/marka-lock"),                  { release = true })
+hl.bind("SUPER + P",     hl.dsp.exec_cmd("~/.local/bin/marka -t colourpicker"),       { release = true })
 
 --
 local function overview(open)
@@ -40,3 +42,4 @@ hl.layer_rule({ name = "marka-powermenu",           match = { namespace = "marka
 hl.layer_rule({ name = "marka-runner",              match = { namespace = "marka.runner" },              animation = "popin 50%" })
 hl.layer_rule({ name = "marka-capture",             match = { namespace = "marka.capture" },             no_anim = true })
 hl.layer_rule({ name = "marka-capture-thumbnail",   match = { namespace = "marka.capture.thumbnail" },   animation = "slide" })
+hl.layer_rule({ name = "marka-colourpicker",        match = { namespace = "marka.colourpicker" },        no_anim = true })
