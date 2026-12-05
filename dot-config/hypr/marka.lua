@@ -1,14 +1,14 @@
 -- Marka (widget shell) keybinds + layer animations.
 
 --------------------------------------------------------------------- BINDS
-hl.bind("SUPER + R", hl.dsp.exec_cmd("~/.local/bin/marka restart"))
+hl.bind("SUPER + R", hl.dsp.exec_cmd("marka restart"))
 
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("~/.local/bin/marka -t runner"),             { release = true })
-hl.bind("SUPER + X",     hl.dsp.exec_cmd("~/.local/bin/marka -t powermenu"),          { release = true })
-hl.bind("SUPER + V",     hl.dsp.exec_cmd("~/.local/bin/marka toggle clipboard"),      { release = true })
-hl.bind("Caps_Lock",     hl.dsp.exec_cmd("~/.local/bin/marka osd capslock"),          { release = true, locked = true })
-hl.bind("SUPER + L",     hl.dsp.exec_cmd("~/.local/bin/marka-lock"),                  { release = true })
-hl.bind("SUPER + P",     hl.dsp.exec_cmd("~/.local/bin/marka -t colourpicker"),       { release = true })
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("marka -t runner"),             { release = true })
+hl.bind("SUPER + X",     hl.dsp.exec_cmd("marka -t powermenu"),          { release = true })
+hl.bind("SUPER + V",     hl.dsp.exec_cmd("marka toggle clipboard"),      { release = true })
+hl.bind("Caps_Lock",     hl.dsp.exec_cmd("marka osd capslock"),          { release = true, locked = true })
+hl.bind("SUPER + L",     hl.dsp.exec_cmd("marka-lock"),                  { release = true })
+hl.bind("SUPER + P",     hl.dsp.exec_cmd("marka -t colourpicker"),       { release = true })
 
 --
 local function overview(open)
@@ -18,17 +18,17 @@ end
 hl.gesture({ fingers = 3, direction = "up",   action = function() overview(true) end })
 hl.gesture({ fingers = 3, direction = "down", action = function() overview(false) end })
 
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("~/.local/bin/marka volume up"),       { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("~/.local/bin/marka volume down"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("~/.local/bin/marka volume mute"),     { locked = true })
-hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("~/.local/bin/marka mic mute"),        { locked = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("~/.local/bin/marka brightness up"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("~/.local/bin/marka brightness down"), { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("marka volume up"),       { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("marka volume down"),     { locked = true, repeating = true })
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("marka volume mute"),     { locked = true })
+hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("marka mic mute"),        { locked = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("marka brightness up"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("marka brightness down"), { locked = true, repeating = true })
 
-hl.bind("Print",                hl.dsp.exec_cmd("~/.local/bin/marka capture"))
-hl.bind("SUPER + Print",        hl.dsp.exec_cmd("~/.local/bin/marka capture screen"))
-hl.bind("SUPER + SHIFT + Print", hl.dsp.exec_cmd("~/.local/bin/marka capture region --record"))
-hl.bind("SUPER + CTRL + Print", hl.dsp.exec_cmd("~/.local/bin/marka capture stop"))
+hl.bind("Print",                hl.dsp.exec_cmd("marka capture"))
+hl.bind("SUPER + Print",        hl.dsp.exec_cmd("marka capture screen"))
+hl.bind("SUPER + SHIFT + Print", hl.dsp.exec_cmd("marka capture region --record"))
+hl.bind("SUPER + CTRL + Print", hl.dsp.exec_cmd("marka capture stop"))
 
 ---------------------------------------------------------------- LAYER RULES
 hl.layer_rule({ name = "marka-bar",                 match = { namespace = "marka.bar" },                 animation = "slide" })

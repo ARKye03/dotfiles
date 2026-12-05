@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Marka
-Exec=/home/archxekye/.local/bin/marka
+Exec=marka
 Terminal=false
 Type=Application
 Categories=Utility;

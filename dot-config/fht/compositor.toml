@@ -1,0 +1,239 @@
+# fht-compositor config, mirrors ../hypr (hyprland.lua + default/*.lua + marka.lua).
+# Workspaces are 0-indexed and fixed to 9 per output (Hyprland ws N == index N-1).
+
+autostart = [
+    "gnome-keyring-daemon --start --components=pkcs11,secrets,ssh",
+    # Under uwsm: hand WAYLAND_DISPLAY to systemd so the session finishes starting (uwsm then runs xdg autostart).
+    # Plain fht session: start ~/.config/autostart (marka, nm-applet, polkit...) ourselves.
+    "if uwsm check is-active; then uwsm finalize; else systemctl --user start xdg-desktop-autostart.target; fi",
+]
+
+[env]
+GDK_BACKEND = "wayland,x11,*"
+SDL_VIDEODRIVER = "wayland"
+CLUTTER_BACKEND = "wayland"
+QT_AUTO_SCREEN_SCALE_FACTOR = "1"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+WARP_ENABLE_WAYLAND = "1"
+ELECTRON_OZONE_PLATFORM_HINT = "wayland"
+
+[cursor]
+name = "Bibata-Modern-Classic"
+size = 20
+
+# ---------------------------------------------------------------------- INPUT
+[input.keyboard]
+layout = "us,us"
+variant = ",intl"
+
+[input.touchpad]
+natural-scrolling = true
+
+# -------------------------------------------------------------------- GENERAL
+[general]
+cursor-warps = false
+focus-new-windows = true
+focus-follows-mouse = true
+insert-window-strategy = "replace-master"
+layouts = ["tile", "bottom-stack", "floating"]
+nmaster = 1
+mwfact = 0.5
+inner-gaps = 5
+outer-gaps = 5
+
+# ----------------------------------------------------------------- DECORATION
+[decorations.border]
+thickness = 2
+radius = 0
+focused-color = "#8839ef"
+normal-color = "#595959aa"
+
+[decorations.shadow]
+disable = true
+
+[decorations.blur]
+disable = true
+
+[animations]
+disable = false
+
+# ---------------------------------------------------------------------- BINDS
+[keybinds]
+Super-Shift-q = "quit"
+Super-Ctrl-r = "reload-config"
+
+# Apps
+Super-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- alacritty" }
+Super-Shift-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- warp-terminal" }
+Super-w = { action = "run-command", arg = "/usr/bin/uwsm app -- brave" }
+Super-m = { action = "run-command", arg = "/usr/bin/uwsm app -- alacritty --class floatcritty -e /usr/bin/ncmpcpp -c ~/.ncmpcpp/config" }
+Super-e = { action = "run-command", arg = "/usr/bin/uwsm app -- nautilus" }
+Super-Shift-e = { action = "run-command", arg = "/usr/bin/uwsm app -- thunar" }
+Super-q = { action = "run-command", arg = "~/.dotfiles/scripts/screenshots aspect" }
+Super-u = { action = "run-command", arg = "marka-wall next" }
+Super-Shift-u = { action = "run-command", arg = "marka-wall prev" }
+Super-Shift-a = { action = "run-command", arg = '''id=$(fht-compositor ipc -j focused-window | jq -r '.["app-id"]'); notify-send "app-id: $id"; printf %s "$id" | wl-copy''' }
+
+# Window control
+Super-c = "close-focused-window"
+Super-f = "fullscreen-focused-window"
+Super-d = "float-focused-window"
+Super-k = "select-next-layout"
+Super-n = "focus-next-window"
+Super-Shift-p = "swap-with-previous-window"
+
+# Focus
+Super-Left = "focus-window-left"
+Super-Right = "focus-window-right"
+Super-Up = "focus-window-up"
+Super-Down = "focus-window-down"
+
+# Resize / move floating
+Super-Shift-Right = { action = "resize-floating-window", arg = [10, 0], repeat = true }
+Super-Shift-Left = { action = "resize-floating-window", arg = [-10, 0], repeat = true }
+Super-Shift-Up = { action = "resize-floating-window", arg = [0, -10], repeat = true }
+Super-Shift-Down = { action = "resize-floating-window", arg = [0, 10], repeat = true }
+Super-Alt-Shift-Right = { action = "move-floating-window", arg = [10, 0], repeat = true }
+Super-Alt-Shift-Left = { action = "move-floating-window", arg = [-10, 0], repeat = true }
+Super-Alt-Shift-Up = { action = "move-floating-window", arg = [0, -10], repeat = true }
+Super-Alt-Shift-Down = { action = "move-floating-window", arg = [0, 10], repeat = true }
+
+# Workspaces
+Super-Ctrl-Right = "focus-next-workspace"
+Super-Ctrl-Left = "focus-previous-workspace"
+Super-Ctrl-l = "focus-next-workspace"
+Super-Ctrl-h = "focus-previous-workspace"
+Super-1 = { action = "focus-workspace", arg = 0 }
+Super-2 = { action = "focus-workspace", arg = 1 }
+Super-3 = { action = "focus-workspace", arg = 2 }
+Super-4 = { action = "focus-workspace", arg = 3 }
+Super-5 = { action = "focus-workspace", arg = 4 }
+Super-6 = { action = "focus-workspace", arg = 5 }
+Super-7 = { action = "focus-workspace", arg = 6 }
+Super-8 = { action = "focus-workspace", arg = 7 }
+Super-9 = { action = "focus-workspace", arg = 8 }
+Super-Shift-1 = { action = "send-to-workspace", arg = 0 }
+Super-Shift-2 = { action = "send-to-workspace", arg = 1 }
+Super-Shift-3 = { action = "send-to-workspace", arg = 2 }
+Super-Shift-4 = { action = "send-to-workspace", arg = 3 }
+Super-Shift-5 = { action = "send-to-workspace", arg = 4 }
+Super-Shift-6 = { action = "send-to-workspace", arg = 5 }
+Super-Shift-7 = { action = "send-to-workspace", arg = 6 }
+Super-Shift-8 = { action = "send-to-workspace", arg = 7 }
+Super-Shift-9 = { action = "send-to-workspace", arg = 8 }
+
+# Media
+XF86AudioPlay = { action = "run-command", arg = "playerctl play-pause" }
+XF86AudioNext = { action = "run-command", arg = "playerctl next" }
+XF86AudioPrev = { action = "run-command", arg = "playerctl previous" }
+
+# Marka (see ../hypr/marka.lua)
+Super-r = { action = "run-command", arg = "marka restart" }
+Super-Space = { action = "run-command", arg = "marka -t runner" }
+Super-x = { action = "run-command", arg = "marka -t powermenu" }
+Super-v = { action = "run-command", arg = "marka toggle clipboard" }
+Super-l = { action = "run-command", arg = "marka-lock" }
+Super-p = { action = "run-command", arg = "marka -t colourpicker" }
+Caps_Lock = { action = "run-command", arg = "marka osd capslock", allow-while-locked = true }
+XF86AudioRaiseVolume = { action = "run-command", arg = "marka volume up", allow-while-locked = true, repeat = true }
+XF86AudioLowerVolume = { action = "run-command", arg = "marka volume down", allow-while-locked = true, repeat = true }
+XF86AudioMute = { action = "run-command", arg = "marka volume mute", allow-while-locked = true }
+XF86AudioMicMute = { action = "run-command", arg = "marka mic mute", allow-while-locked = true }
+XF86MonBrightnessUp = { action = "run-command", arg = "marka brightness up", allow-while-locked = true, repeat = true }
+XF86MonBrightnessDown = { action = "run-command", arg = "marka brightness down", allow-while-locked = true, repeat = true }
+Print = { action = "run-command", arg = "marka capture" }
+Super-Print = { action = "run-command", arg = "marka capture screen" }
+Super-Shift-Print = { action = "run-command", arg = "marka capture region --record" }
+Super-Ctrl-Print = { action = "run-command", arg = "marka capture stop" }
+
+[mousebinds]
+Super-left = "swap-tile"
+Super-right = "resize-tile"
+Super-scrolldown = "focus-next-workspace"
+Super-scrollup = "focus-previous-workspace"
+
+[gesturebinds]
+focus-next-workspace = { fingers = 3, direction = "left" }
+focus-previous-workspace = { fingers = 3, direction = "right" }
+
+# ---------------------------------------------------------------- WINDOW RULES
+[[rules]]
+is-focused = false
+opacity = 0.9
+
+[[rules]]
+match-app-id = ["^(.*[Bb]rave-browser.*)$"]
+open-on-workspace = 1
+
+[[rules]]
+match-app-id = ["^(code.*)$", "cursor", "antigravity", "dev.zed.Zed"]
+open-on-workspace = 2
+
+[[rules]]
+match-app-id = ["^(.*[Nn]autilus.*)$", "^(.*[Tt]hunar.*)$"]
+open-on-workspace = 3
+
+[[rules]]
+match-app-id = ["^([Dd]iscord)$", "^(org.telegram.desktop)$", "^([Ss]lack)"]
+match-title = ["^(.*WhatsApp.*)$"]
+open-on-workspace = 4
+
+[[rules]]
+match-app-id = ["^([Ll]ibreoffice.*)$", "^([Tt]hunderbird)$"]
+match-title = ["^(.*Proton Mail.*)$", "^(.*Gmail.*)$"]
+open-on-workspace = 5
+
+[[rules]]
+match-app-id = ["^([Vv]lc)$", "mpv", "io.github.celluloid_player.Celluloid"]
+match-title = ["^(.*[Ss]ound[Cc]loud.*)$", "YouTube Music"]
+open-on-workspace = 6
+
+[[rules]]
+match-app-id = ["^(.*uget-gtk.*)$", "^(.*bleachbit.*)$"]
+open-on-workspace = 7
+
+[[rules]]
+match-app-id = ["^(.*[Ss]team.*)$", "^(faugus-.*)$", "teams-for-linux", "org.shotcut.Shotcut"]
+open-on-workspace = 8
+
+[[rules]]
+match-title = ["(Picture in picture)"]
+floating = true
+ontop = true
+location = { x = 1310, y = 720 }
+
+[[rules]]
+match-all = true
+match-app-id = ["(brave)"]
+match-title = ["(Save File)"]
+floating = true
+centered = true
+
+[[rules]]
+match-all = true
+match-app-id = ["(Player)"]
+match-title = ["(Player)"]
+floating = true
+
+[[rules]]
+match-app-id = ["^(floatcritty)$"]
+floating = true
+ontop = true
+location = { x = 510, y = 50 }
+
+[[rules]]
+match-app-id = ["^(engrampa)$"]
+floating = true
+centered = true
+
+[[rules]]
+match-app-id = ["^(kitty)"]
+floating = true
+location = { x = 230, y = 160 }
+
+[[rules]]
+match-app-id = ["^(protonvpn-app)"]
+floating = true
+ontop = true
+location = { x = 10, y = 420 }
