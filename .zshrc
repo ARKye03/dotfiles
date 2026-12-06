@@ -1,3 +1,7 @@
+# ~/.zshrc is a symlink; :A resolves it back into the dotfiles repo (Pretty neat right?)
+ZPLUGINS=${${(%):-%x}:A:h}/arks-zsh.zsh
+fpath=($ZPLUGINS/completions $fpath)
+
 if [[ "$TERM_PROGRAM" != "WarpTerminal" ]]; then
   eval "$(starship init zsh)"
   
@@ -23,12 +27,12 @@ if [[ "$TERM_PROGRAM" != "WarpTerminal" ]]; then
   setopt SHARE_HISTORY
   setopt APPEND_HISTORY
   
-  #Plugins
-  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-  source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
-  source /usr/share/zsh/plugins/zsh-sudo/sudo.plugin.zsh
-  source /usr/share/zsh/plugins/zsh-auto-notify/auto-notify.plugin.zsh
+  #Plugins (vendored; syntax-highlighting then history-substring-search must load last)
+  source $ZPLUGINS/zsh-autosuggestions.zsh
+  source $ZPLUGINS/sudo.plugin.zsh
+  source $ZPLUGINS/auto-notify.plugin.zsh
+  source $ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  source $ZPLUGINS/zsh-history-substring-search.zsh
 
   ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 

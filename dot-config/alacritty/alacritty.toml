@@ -4,7 +4,7 @@ unfocused_hollow = false
 
 [cursor.style]
 blinking = "On"
-shape = "Block"
+shape = "Beam"
 
 [font]
 size = 12
@@ -22,7 +22,7 @@ family = "JetBrainsMono Nerd Font"
 family = "JetBrainsMono Nerd Font"
 
 [selection]
-save_to_clipboard = false
+save_to_clipboard = true
 
 [window]
 decorations = "none"
