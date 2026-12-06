@@ -6,6 +6,7 @@ autostart = [
     # Under uwsm: hand WAYLAND_DISPLAY to systemd so the session finishes starting (uwsm then runs xdg autostart).
     # Plain fht session: start ~/.config/autostart (marka, nm-applet, polkit...) ourselves.
     "if uwsm check is-active; then uwsm finalize; else systemctl --user start xdg-desktop-autostart.target; fi",
+    "~/.dotfiles/scripts/fht-ws track",
 ]
 
 [env]
@@ -122,6 +123,11 @@ Super-Shift-6 = { action = "send-to-workspace", arg = 5 }
 Super-Shift-7 = { action = "send-to-workspace", arg = 6 }
 Super-Shift-8 = { action = "send-to-workspace", arg = 7 }
 Super-Shift-9 = { action = "send-to-workspace", arg = 8 }
+Super-Tab = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws back" }
+Super-Alt-Right = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws next" }
+Super-Alt-Left = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws prev" }
+Super-Alt-l = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws next" }
+Super-Alt-h = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws prev" }
 
 # Media
 XF86AudioPlay = { action = "run-command", arg = "playerctl play-pause" }

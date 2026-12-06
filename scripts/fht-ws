@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Workspace helpers fht-compositor has no native action for.
+set -eu
+state="${XDG_RUNTIME_DIR:-/tmp}/fht-prev-workspace"
+
+case "${1:-}" in
+  # Long-running: remembers the previously focused workspace id for `back`.
+  track)
+    exec 9>"$state.lock"
+    flock -n 9 || exit 0
+    rm -f "$state"
+    cur=""
+    fht-compositor ipc -j subscribe |
+      jq --unbuffered -r 'select(.event == "active-workspace-changed").data.id' |
+      while read -r id; do
+        if [ -n "$cur" ] && [ "$id" != "$cur" ]; then printf %s "$cur" > "$state"; fi
+        cur=$id
+      done ;;
+  back)
+    # No tracker holds the lock: start one, so later presses have history.
+    if flock -n "$state.lock" true; then setsid -f "$0" track >/dev/null 2>&1; exit 0; fi
+    [ -s "$state" ] && fht-compositor ipc action focus-workspace "$(cat "$state")" ;;
+  # Send focused window to next/prev workspace on the active output, wrapping.
+  next|prev)
+    [ "$1" = next ] && d=1 || d=-1
+    id=$(fht-compositor ipc -j space | jq --argjson d "$d" \
+      '.monitors[] | select(.active) | .workspaces[(."active-workspace-idx" + $d) % (.workspaces | length)]')
+    fht-compositor ipc action send-window-to-workspace --workspace-id "$id" ;;
+  *) echo "usage: fht-ws track|back|next|prev" >&2; exit 1 ;;
+esac
