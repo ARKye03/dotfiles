@@ -1,0 +1,11 @@
+layout {
+    pane split_direction="vertical" {
+        pane size=28 borderless=true {
+            plugin location="file:~/.config/zellij/plugins/vibetty.wasm"
+        }
+        pane
+    }
+    pane size=1 borderless=true {
+        plugin location="status-bar"
+    }
+}
