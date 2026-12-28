@@ -61,11 +61,11 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
 ----------------------------------------------------- WORKSPACES (switch / move)
 -- SUPER + [1..0]        -> focus workspace 1..10 (0 maps to 10)
--- SUPER + SHIFT + [1..0]-> move active window to workspace 1..10
+-- SUPER + ALT + [1..0]  -> move active window to workspace 1..10
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
     hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + ALT + " .. key,   hl.dsp.window.move({ workspace = i }))
 end
 
 ---------------------------------------------------- WORKSPACES (scroll / cycle)

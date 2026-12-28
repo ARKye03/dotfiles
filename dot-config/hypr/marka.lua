@@ -30,6 +30,14 @@ hl.bind("SUPER + Print",        hl.dsp.exec_cmd("marka capture screen"))
 hl.bind("SUPER + SHIFT + Print", hl.dsp.exec_cmd("marka capture region --record"))
 hl.bind("SUPER + CTRL + Print", hl.dsp.exec_cmd("marka capture stop"))
 
+-- macOS-style captures (the MacBook has no Print key)
+hl.bind("SUPER + SHIFT + 3",     hl.dsp.exec_cmd("marka capture screen"))
+hl.bind("SUPER + SHIFT + 4",     hl.dsp.exec_cmd("marka capture region"))
+hl.bind("SUPER + SHIFT + 5",     hl.dsp.exec_cmd("marka capture region --record"))
+hl.bind("SUPER + SHIFT + 6",     hl.dsp.exec_cmd("marka capture window"))
+hl.bind("SUPER + SHIFT + 7",     hl.dsp.exec_cmd("marka toggle capture"))
+hl.bind("SUPER + CTRL + Escape", hl.dsp.exec_cmd("marka capture stop"))
+
 ---------------------------------------------------------------- LAYER RULES
 hl.layer_rule({ name = "marka-bar",                 match = { namespace = "marka.bar" },                 animation = "slide" })
 hl.layer_rule({ name = "marka-dock",                match = { namespace = "marka.dock" },                animation = "slide" })
