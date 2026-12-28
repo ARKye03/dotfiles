@@ -7,6 +7,14 @@ hl.monitor({
     scale    = 1,
 })
 
+-- MacBook Pro A1706 built-in display
+hl.monitor({
+    output   = "desc:Apple Computer Inc Color LCD",
+    mode     = "2560x1600",
+    position = "0x0",
+    scale    = 1.6,
+})
+
 ---------------------------------------------------------------------- INPUT
 hl.config({
     input = {
@@ -20,6 +28,7 @@ hl.config({
         sensitivity        = 0, -- -1.0 - 1.0, 0 means no modification.
         touchpad = {
             natural_scroll = true,
+            clickfinger_behavior = true,
         },
     },
 })
