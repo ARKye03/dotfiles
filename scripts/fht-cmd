@@ -1,0 +1,68 @@
+#!/usr/bin/env lua
+-- macOS-style Cmd shortcuts for fht-compositor, mirrors ../dot-config/hypr/cmd.lua.
+-- Usage: fht-cmd [shift+]key
+
+local terminals = { Alacritty = true, floatcritty = true, kitty = true, ["dev.zellij.Zellij"] = true, ["dev.warp.Warp"] = true }
+local file_managers = { ["org.gnome.Nautilus"] = true, thunar = true, Thunar = true }
+
+-- Apps get Ctrl+key unless listed here
+local app = {
+    ["shift+v"] = "ctrl+shift+v",
+    bracketleft = "alt+Left",
+    bracketright = "alt+Right",
+    ["shift+bracketleft"] = "ctrl+Prior",
+    ["shift+bracketright"] = "ctrl+Next",
+    BackSpace = "logo+BackSpace",
+}
+local term = {
+    c = "ctrl+shift+c",
+    v = "ctrl+shift+v",
+    ["shift+v"] = "ctrl+shift+v",
+    equal = "ctrl+equal",
+    minus = "ctrl+minus",
+}
+
+local function read(path)
+    local f = io.open(path)
+    if not f then return "" end
+    local text = f:read("a")
+    f:close()
+    return text
+end
+
+-- True when zellij runs under pid (terminal > shell > zellij)
+local function runs_zellij(pid, depth)
+    for child in read(("/proc/%s/task/%s/children"):format(pid, pid)):gmatch("%d+") do
+        if read("/proc/" .. child .. "/comm") == "zellij\n" or (depth > 1 and runs_zellij(child, depth - 1)) then return true end
+    end
+    return false
+end
+
+local function send(combo)
+    local press, release = "", ""
+    for mod in combo:gmatch("(%a+)%+") do
+        press, release = press .. " -M " .. mod, release .. " -m " .. mod
+    end
+    os.execute("wtype" .. press .. " -k " .. combo:match("[^+]+$") .. release)
+end
+
+local keys = assert(arg[1], "usage: fht-cmd [shift+]key")
+local pipe = assert(io.popen("fht-compositor ipc -j focused-window"))
+local json = pipe:read("a")
+pipe:close()
+local class, pid = json:match('"app%-id":%s*"([^"]*)"'), json:match('"pid":%s*(%d+)')
+
+if not class then
+    return
+elseif terminals[class] then
+    -- Zellij gets the real Cmd key; other terminals ignore what they don't support
+    if term[keys] then
+        send(term[keys])
+    elseif class == "dev.zellij.Zellij" or (pid and runs_zellij(pid, 3)) then
+        send("logo+" .. keys)
+    end
+elseif keys == "BackSpace" and file_managers[class] then
+    send("Delete")
+else
+    send(app[keys] or "ctrl+" .. keys)
+end

@@ -5,7 +5,7 @@ autostart = [
     "gnome-keyring-daemon --start --components=pkcs11,secrets,ssh",
     # Under uwsm: hand WAYLAND_DISPLAY to systemd so the session finishes starting (uwsm then runs xdg autostart).
     # Plain fht session: start ~/.config/autostart (marka, nm-applet, polkit...) ourselves.
-    "if uwsm check is-active; then uwsm finalize; else systemctl --user start xdg-desktop-autostart.target; fi",
+    "if uwsm check is-active; then uwsm finalize FHTC_SOCKET_PATH; else systemctl --user start xdg-desktop-autostart.target; fi",
     "~/.dotfiles/scripts/fht-ws track",
 ]
 
@@ -30,6 +30,11 @@ variant = ",intl"
 
 [input.touchpad]
 natural-scrolling = true
+click-method = "clickfinger"
+
+# MacBook Pro A1706 display (fht only has whole-number scales; Hyprland uses 1.6)
+[outputs.eDP-1]
+scale = 2
 
 # -------------------------------------------------------------------- GENERAL
 [general]
@@ -67,22 +72,22 @@ Super-Ctrl-r = "reload-config"
 # Apps
 Super-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- alacritty" }
 Super-Shift-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- zellij terminal" }
-Super-w = { action = "run-command", arg = "/usr/bin/uwsm app -- brave" }
+Super-Alt-w = { action = "run-command", arg = "/usr/bin/uwsm app -- brave" }
 Super-m = { action = "run-command", arg = "/usr/bin/uwsm app -- alacritty --class floatcritty -e /usr/bin/ncmpcpp -c ~/.ncmpcpp/config" }
 Super-e = { action = "run-command", arg = "/usr/bin/uwsm app -- nautilus" }
 Super-Shift-e = { action = "run-command", arg = "/usr/bin/uwsm app -- thunar" }
-Super-q = { action = "run-command", arg = "~/.dotfiles/scripts/screenshots aspect" }
+Super-Alt-q = { action = "run-command", arg = "~/.dotfiles/scripts/screenshots aspect" }
 Super-u = { action = "run-command", arg = "marka-wall next" }
 Super-Shift-u = { action = "run-command", arg = "marka-wall prev" }
 Super-Shift-a = { action = "run-command", arg = '''id=$(fht-compositor ipc -j focused-window | jq -r '.["app-id"]'); notify-send "app-id: $id"; printf %s "$id" | wl-copy''' }
 
 # Window control
-Super-c = "close-focused-window"
-Super-f = "fullscreen-focused-window"
-Super-d = "float-focused-window"
-Super-k = "select-next-layout"
-Super-n = "focus-next-window"
-Super-Shift-p = "swap-with-previous-window"
+Super-q = "close-focused-window"
+Super-Ctrl-f = "fullscreen-focused-window"
+Super-Alt-d = "float-focused-window"
+Super-Alt-k = "select-next-layout"
+Super-Alt-n = "focus-next-window"
+Super-Alt-Shift-p = "swap-with-previous-window"
 
 # Focus
 Super-Left = "focus-window-left"
@@ -114,15 +119,15 @@ Super-6 = { action = "focus-workspace", arg = 5 }
 Super-7 = { action = "focus-workspace", arg = 6 }
 Super-8 = { action = "focus-workspace", arg = 7 }
 Super-9 = { action = "focus-workspace", arg = 8 }
-Super-Shift-1 = { action = "send-to-workspace", arg = 0 }
-Super-Shift-2 = { action = "send-to-workspace", arg = 1 }
-Super-Shift-3 = { action = "send-to-workspace", arg = 2 }
-Super-Shift-4 = { action = "send-to-workspace", arg = 3 }
-Super-Shift-5 = { action = "send-to-workspace", arg = 4 }
-Super-Shift-6 = { action = "send-to-workspace", arg = 5 }
-Super-Shift-7 = { action = "send-to-workspace", arg = 6 }
-Super-Shift-8 = { action = "send-to-workspace", arg = 7 }
-Super-Shift-9 = { action = "send-to-workspace", arg = 8 }
+Super-Alt-1 = { action = "send-to-workspace", arg = 0 }
+Super-Alt-2 = { action = "send-to-workspace", arg = 1 }
+Super-Alt-3 = { action = "send-to-workspace", arg = 2 }
+Super-Alt-4 = { action = "send-to-workspace", arg = 3 }
+Super-Alt-5 = { action = "send-to-workspace", arg = 4 }
+Super-Alt-6 = { action = "send-to-workspace", arg = 5 }
+Super-Alt-7 = { action = "send-to-workspace", arg = 6 }
+Super-Alt-8 = { action = "send-to-workspace", arg = 7 }
+Super-Alt-9 = { action = "send-to-workspace", arg = 8 }
 Super-Tab = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws back" }
 Super-Alt-Right = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws next" }
 Super-Alt-Left = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws prev" }
@@ -133,14 +138,16 @@ Super-Alt-h = { action = "run-command", arg = "~/.dotfiles/scripts/fht-ws prev" 
 XF86AudioPlay = { action = "run-command", arg = "playerctl play-pause" }
 XF86AudioNext = { action = "run-command", arg = "playerctl next" }
 XF86AudioPrev = { action = "run-command", arg = "playerctl previous" }
+XF86KbdBrightnessUp = { action = "run-command", arg = "brightnessctl -qd '*kbd_backlight' set +10%", allow-while-locked = true, repeat = true }
+XF86KbdBrightnessDown = { action = "run-command", arg = "brightnessctl -qd '*kbd_backlight' set 10%-", allow-while-locked = true, repeat = true }
 
 # Marka (see ../hypr/marka.lua)
-Super-r = { action = "run-command", arg = "marka restart" }
+Super-Alt-r = { action = "run-command", arg = "marka restart" }
 Super-Space = { action = "run-command", arg = "marka -t runner" }
-Super-x = { action = "run-command", arg = "marka -t powermenu" }
-Super-v = { action = "run-command", arg = "marka toggle clipboard" }
-Super-l = { action = "run-command", arg = "marka-lock" }
-Super-p = { action = "run-command", arg = "marka -t colourpicker" }
+Super-Alt-x = { action = "run-command", arg = "marka -t powermenu" }
+Super-Alt-v = { action = "run-command", arg = "marka toggle clipboard" }
+Super-Ctrl-q = { action = "run-command", arg = "marka-lock" }
+Super-Alt-p = { action = "run-command", arg = "marka -t colourpicker" }
 Caps_Lock = { action = "run-command", arg = "marka osd capslock", allow-while-locked = true }
 XF86AudioRaiseVolume = { action = "run-command", arg = "marka volume up", allow-while-locked = true, repeat = true }
 XF86AudioLowerVolume = { action = "run-command", arg = "marka volume down", allow-while-locked = true, repeat = true }
@@ -153,8 +160,55 @@ Super-Print = { action = "run-command", arg = "marka capture screen" }
 Super-Shift-Print = { action = "run-command", arg = "marka capture region --record" }
 Super-Ctrl-Print = { action = "run-command", arg = "marka capture stop" }
 
+# macOS-style captures (the MacBook has no Print key)
+Super-Shift-3 = { action = "run-command", arg = "marka capture screen" }
+Super-Shift-4 = { action = "run-command", arg = "marka capture region" }
+Super-Shift-5 = { action = "run-command", arg = "marka capture region --record" }
+Super-Shift-6 = { action = "run-command", arg = "marka capture window" }
+Super-Shift-7 = { action = "run-command", arg = "marka toggle capture" }
+Super-Ctrl-Escape = { action = "run-command", arg = "marka capture stop" }
+Super-Ctrl-Up = { action = "run-command", arg = "marka -t overview" }
+
+# macOS-style Cmd shortcuts (see ../hypr/cmd.lua)
+Super-c = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd c" }
+Super-v = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd v", repeat = true }
+Super-z = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd z", repeat = true }
+Super-a = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd a" }
+Super-x = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd x" }
+Super-s = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd s" }
+Super-b = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd b" }
+Super-i = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd i" }
+Super-t = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd t" }
+Super-w = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd w" }
+Super-n = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd n" }
+Super-r = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd r" }
+Super-l = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd l" }
+Super-f = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd f" }
+Super-g = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd g" }
+Super-k = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd k" }
+Super-d = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd d" }
+Super-o = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd o" }
+Super-p = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd p" }
+Super-comma = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd comma" }
+Super-bracketleft = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd bracketleft" }
+Super-bracketright = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd bracketright" }
+Super-equal = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd equal", repeat = true }
+Super-minus = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd minus", repeat = true }
+Super-BackSpace = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd BackSpace" }
+Super-Shift-z = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+z", repeat = true }
+Super-Shift-v = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+v" }
+Super-Shift-t = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+t" }
+Super-Shift-n = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+n" }
+Super-Shift-r = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+r" }
+Super-Shift-f = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+f" }
+Super-Shift-g = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+g" }
+Super-Shift-d = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+d" }
+Super-Shift-p = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+p" }
+Super-Shift-bracketleft = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+bracketleft" }
+Super-Shift-bracketright = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd shift+bracketright" }
+
 [mousebinds]
-Super-left = "swap-tile"
+Super-Alt-left = "swap-tile"
 Super-right = "resize-tile"
 Super-scrolldown = "focus-next-workspace"
 Super-scrollup = "focus-previous-workspace"
