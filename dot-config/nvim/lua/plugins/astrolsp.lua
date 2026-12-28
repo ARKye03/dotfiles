@@ -47,15 +47,6 @@ return {
         cmd = { "nixd" },
         filetypes = { "nix" },
       },
-      nushell = {
-        cmd = {
-          "nu",
-          "--config",
-          (vim.env.XDG_CONFIG_HOME or vim.fn.expand "~/.config") .. "/nushell/lsp.nu",
-          "--lsp",
-        },
-        filetypes = { "nu" },
-      },
     },
     -- customize how language servers are attached
     handlers = {

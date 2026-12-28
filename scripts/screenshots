@@ -1,47 +1,55 @@
-#!/usr/bin/env nu
+#!/usr/bin/env lua
 
-def notify [message: string, urgency: string] { 
-    notify-send $message -u $urgency
-}
+local function read(cmd)
+    local pipe = assert(io.popen(cmd))
+    local out = pipe:read("a")
+    return pipe:close() and out:gsub("%s+$", "") or nil
+end
 
-def "main full" [] {
-    print "Taking a full screenshot"
-    let date_now = date now | format date "%Y.%m.%d.%H.%M.%S"
-    grim $"($env.HOME)/Pictures/($date_now).png"
-    notify "Screenshot stored in ~/Pictures" "low"
-}
+local function notify(message)
+    os.execute(("notify-send -u low '%s'"):format(message))
+end
 
-def "main region" [] {
-    grim -g $"(slurp)" - | wl-copy
-    notify "Region screenshot copied to clipboard" "low"
-}
+local function copy(geometry, name)
+    if os.execute(("bash -o pipefail -c 'grim -g \"%s\" - | wl-copy'"):format(geometry)) then
+        notify(name .. " screenshot copied to clipboard")
+    end
+end
 
-def "main window" [] {
-    let window_json = (hyprctl -j activewindow) | from json
-    let window_size = ($window_json | get size)
-    let window_x_size = ($window_size | get 0)
-    let window_y_size = ($window_size | get 1)
-    let window_pos = ($window_json | get at)
-    let window_x_pos = ($window_pos | get 0)
-    let window_y_pos = ($window_pos | get 1)
-    grim -g $"($window_x_pos), ($window_y_pos) ($window_x_size)x($window_y_size)" - | wl-copy
-    notify "Window screenshot copied to clipboard" "low"
-}
+local commands = {}
 
-def "main aspect" [] {
-    let handle = (slurp -d -c "#ffffff" -b "#00000000")
-    notify $"Measure is ($handle)" "low"
-}
+function commands.full()
+    local file = os.date("%Y.%m.%d.%H.%M.%S") .. ".png"
+    if os.execute(('mkdir -p "$HOME/Pictures" && grim "$HOME/Pictures/%s"'):format(file)) then
+        notify("Screenshot stored in ~/Pictures")
+    end
+end
 
-def main [] {
-    let help_message = [
-        $"(ansi green_bold)Usage: screenshots <command>(ansi reset)",
-        "Commands:",
-        "\tfull   | Take a full screenshot",
-        "\tregion | Take a screenshot of the region",
-        "\twindow | Take a screenshot of the active window",
-        "\taspect | Take a screenshot of the aspect ratio",
-        "\thelp   | Show this help message"
-    ]
-    $help_message | each { |f| print $f }
-}
+function commands.region()
+    local geometry = read("slurp")
+    if geometry then copy(geometry, "Region") end
+end
+
+function commands.window()
+    local json = read("hyprctl -j activewindow") or ""
+    local x, y = json:match('"at": %[(%-?%d+), (%-?%d+)%]')
+    local w, h = json:match('"size": %[(%d+), (%d+)%]')
+    if x and w then copy(("%s,%s %sx%s"):format(x, y, w, h), "Window") end
+end
+
+function commands.aspect()
+    local geometry = read("slurp -d -c '#ffffff' -b '#00000000'")
+    if geometry then notify("Measure is " .. geometry) end
+end
+
+local command = commands[arg[1]]
+if command then
+    command()
+else
+    print([[
+Usage: screenshots <command>
+  full    Save the full screen to ~/Pictures
+  region  Copy a selected region
+  window  Copy the active window (Hyprland)
+  aspect  Measure a selected region]])
+end

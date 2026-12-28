@@ -29,8 +29,6 @@ riverctl map normal None Print spawn "$HOME/.dotfiles/scripts/screenshots region
 riverctl map normal Super Print spawn "$HOME/.dotfiles/scripts/screenshots full"
 riverctl map normal Super Q spawn "$HOME/.dotfiles/scripts/screenshots aspect"
 
-# Wallpapers WBG
-riverctl map normal Super U spawn "$HOME/.dotfiles/scripts/wbg"
 riverctl map normal Super P spawn '/usr/bin/uwsm app -- hyprpicker -a'
 
 # Super+Shift+E to exit river (uwsm)

@@ -33,9 +33,13 @@ hl.bind(mainMod .. " + ALT + K",     hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + CTRL + F",     hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + ALT + D", hl.dsp.window.float({ action = "toggle" }))
 
--- Copy focused window's initialClass (nushell). Long-bracket string keeps the
--- backslash-escaped $ and " verbatim, exactly as the shell must receive them.
-hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd([[nu -c "let class = (hyprctl activewindow -j | from json | get initialClass); notify-send \$\"initialClass: (\$class)\"; \$class | wl-copy"]]))
+-- Copy focused window's initialClass
+hl.bind(mainMod .. " + SHIFT + A", function()
+    local win = hl.get_active_window()
+    if not win then return end
+    local class = "'" .. win.initial_class:gsub("'", "'\\''") .. "'"
+    hl.exec_cmd(("wl-copy -- %s; notify-send -- 'initialClass: '%s"):format(class, class))
+end)
 
 -- Quit the session
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("uwsm stop"))
