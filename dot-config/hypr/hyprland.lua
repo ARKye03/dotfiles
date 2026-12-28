@@ -134,6 +134,7 @@ hl.window_rule({
 --------------------------------------------------------------------- INCLUDES
 require("default.startup")     -- Autostart
 require("default.binds")       -- Keybinds
+require("cmd")                 -- macOS-style Cmd shortcuts
 require("default.windowrules") -- Window rules
 require("marka")               -- Marka binds + layer rules
 -- require("morghulis")        -- Morghulis binds + layer rules

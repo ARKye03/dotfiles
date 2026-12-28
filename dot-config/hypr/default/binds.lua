@@ -8,7 +8,7 @@ hl.bind(mainMod .. " + Return",         hl.dsp.exec_cmd("/usr/bin/uwsm app -- al
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("/usr/bin/uwsm app -- warp-terminal"))
 
 -- Browser
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("/usr/bin/uwsm app -- brave"))
+hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("/usr/bin/uwsm app -- brave"))
 
 -- Utils
 hl.bind(mainMod .. " + M",         hl.dsp.exec_cmd("/usr/bin/uwsm app -- alacritty --class floatcritty -e /usr/bin/ncmpcpp -c ~/.ncmpcpp/config"))
@@ -16,22 +16,22 @@ hl.bind(mainMod .. " + E",         hl.dsp.exec_cmd("/usr/bin/uwsm app -- nautilu
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("/usr/bin/uwsm app -- thunar"))
 
 ----------------------------------------------------------------- MASTER LAYOUT
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.layout("swapwithmaster master"))
-hl.bind(mainMod .. " + N",         hl.dsp.layout("cyclenext"))
+hl.bind(mainMod .. " + ALT + SHIFT + P", hl.dsp.layout("swapwithmaster master"))
+hl.bind(mainMod .. " + ALT + N",         hl.dsp.layout("cyclenext"))
 
 ------------------------------------------------------------------- SCREENSHOTS
-hl.bind(mainMod .. " + Q",             hl.dsp.exec_cmd("~/.dotfiles/scripts/screenshots aspect"))
+hl.bind(mainMod .. " + ALT + Q",             hl.dsp.exec_cmd("~/.dotfiles/scripts/screenshots aspect"))
 
 ------------------------------------------------------------- WALLPAPERS (marka-wall)
 hl.bind(mainMod .. " + U",         hl.dsp.exec_cmd("~/.local/bin/marka-wall next"))
 hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("~/.local/bin/marka-wall prev"))
 
 ----------------------------------------------------------------- WINDOW CONTROL
-hl.bind(mainMod .. " + C",     hl.dsp.window.close())
+hl.bind(mainMod .. " + Q",     hl.dsp.window.close())
 hl.bind(mainMod .. " + J",     hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + K",     hl.dsp.layout("togglesplit"))
-hl.bind(mainMod .. " + F",     hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + D", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + ALT + K",     hl.dsp.layout("togglesplit"))
+hl.bind(mainMod .. " + CTRL + F",     hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + ALT + D", hl.dsp.window.float({ action = "toggle" }))
 
 -- Copy focused window's initialClass (nushell). Long-bracket string keeps the
 -- backslash-escaped $ and " verbatim, exactly as the shell must receive them.
@@ -99,7 +99,7 @@ hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.window.move({ workspace = "special
 hl.bind(mainMod .. " + SHIFT + I",     hl.dsp.window.pin())
 
 -------------------------------------------------------------- PASSTHRU SUBMAP
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.submap("passthru"))
+hl.bind(mainMod .. " + ALT + SHIFT + V", hl.dsp.submap("passthru"))
 hl.define_submap("passthru", function()
     hl.bind("SUPER + Escape", hl.dsp.submap("reset"))
 end)

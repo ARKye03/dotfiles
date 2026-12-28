@@ -1,14 +1,14 @@
 -- Marka (widget shell) keybinds + layer animations.
 
 --------------------------------------------------------------------- BINDS
-hl.bind("SUPER + R", hl.dsp.exec_cmd("marka restart"))
+hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd("marka restart"))
 
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("marka -t runner"),             { release = true })
-hl.bind("SUPER + X",     hl.dsp.exec_cmd("marka -t powermenu"),          { release = true })
-hl.bind("SUPER + V",     hl.dsp.exec_cmd("marka toggle clipboard"),      { release = true })
+hl.bind("SUPER + ALT + X",     hl.dsp.exec_cmd("marka -t powermenu"),          { release = true })
+hl.bind("SUPER + ALT + V",     hl.dsp.exec_cmd("marka toggle clipboard"),      { release = true })
 hl.bind("Caps_Lock",     hl.dsp.exec_cmd("marka osd capslock"),          { release = true, locked = true })
-hl.bind("SUPER + L",     hl.dsp.exec_cmd("marka-lock"),                  { release = true })
-hl.bind("SUPER + P",     hl.dsp.exec_cmd("marka -t colourpicker"),       { release = true })
+hl.bind("SUPER + CTRL + Q",     hl.dsp.exec_cmd("marka-lock"),                  { release = true })
+hl.bind("SUPER + ALT + P",     hl.dsp.exec_cmd("marka -t colourpicker"),       { release = true })
 
 --
 local function overview(open)

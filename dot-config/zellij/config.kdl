@@ -512,7 +512,7 @@ terminal {
     }
 }
 
-// Same shortcuts as on macOS with Cmd moved to Ctrl+Shift: Hyprland owns Super
+// Same shortcuts as on macOS. Hyprland forwards Cmd (hypr/cmd.lua); Ctrl+Shift works without it
 // Unlock moved off Ctrl+G: Claude Code's nvim-prompt uses it
 keybinds preset="unlock-first" unlock="Ctrl Shift g" {
     // Option+Left/Right reach the shell and Claude Code for word jumps
@@ -525,10 +525,10 @@ keybinds preset="unlock-first" unlock="Ctrl Shift g" {
         bind "Ctrl z" { Write 31; }
     }
     shared_except "entersearch" "renametab" "renamepane" "renamesession" {
-        bind "Ctrl Shift t" { NewTab; }
-        bind "Ctrl Shift w" { CloseFocus; }
-        bind "Ctrl Shift d" { NewPane "Right"; }
-        bind "Ctrl Shift e" { NewPane "Down"; }
+        bind "Super t" "Ctrl Shift t" { NewTab; }
+        bind "Super w" "Ctrl Shift w" { CloseFocus; }
+        bind "Super d" "Ctrl Shift d" { NewPane "Right"; }
+        bind "Super Shift d" "Ctrl Shift e" { NewPane "Down"; }
 
         bind "Alt 1" { GoToTab 1; }
         bind "Alt 2" { GoToTab 2; }
@@ -539,11 +539,11 @@ keybinds preset="unlock-first" unlock="Ctrl Shift g" {
         bind "Alt 7" { GoToTab 7; }
         bind "Alt 8" { GoToTab 8; }
         bind "Alt 9" { GoToTab 9; }
-        bind "Ctrl Tab" { GoToNextTab; }
-        bind "Ctrl Shift Tab" { GoToPreviousTab; }
+        bind "Super Shift ]" "Super Shift }" "Super }" "Ctrl Tab" { GoToNextTab; }
+        bind "Super Shift [" "Super Shift {" "Super {" "Ctrl Shift Tab" { GoToPreviousTab; }
 
-        bind "Ctrl Shift [" "Ctrl Shift {" { FocusPreviousPane; }
-        bind "Ctrl Shift ]" "Ctrl Shift }" { FocusNextPane; }
+        bind "Super [" "Ctrl Shift [" "Ctrl Shift {" { FocusPreviousPane; }
+        bind "Super ]" "Ctrl Shift ]" "Ctrl Shift }" { FocusNextPane; }
         bind "Ctrl Alt Left" { MoveFocus "Left"; }
         bind "Ctrl Alt Right" { MoveFocus "Right"; }
         bind "Ctrl Alt Up" { MoveFocus "Up"; }
@@ -554,16 +554,16 @@ keybinds preset="unlock-first" unlock="Ctrl Shift g" {
         bind "Ctrl Shift Down" { Resize "Increase Down"; }
         bind "Ctrl Shift Enter" { ToggleFocusFullscreen; }
 
-        bind "Ctrl Shift b" { MessagePlugin "file:~/.config/zellij/plugins/vibetty.wasm" { name "toggle"; }; }
-        bind "Ctrl Shift k" { Clear; }
-        bind "Ctrl Shift f" { SwitchToMode "EnterSearch"; SearchInput 0; }
-        bind "Ctrl Shift p" {
+        bind "Super b" "Ctrl Shift b" { MessagePlugin "file:~/.config/zellij/plugins/vibetty.wasm" { name "toggle"; }; }
+        bind "Super k" "Ctrl Shift k" { Clear; }
+        bind "Super f" "Ctrl Shift f" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        bind "Super p" "Ctrl Shift p" {
             LaunchOrFocusPlugin "session-manager" {
                 floating true
                 move_to_focused_tab true
             }
         }
-        bind "Ctrl Shift ," "Ctrl Shift <" {
+        bind "Super ," "Ctrl Shift ," "Ctrl Shift <" {
             LaunchOrFocusPlugin "configuration" {
                 floating true
                 move_to_focused_tab true
