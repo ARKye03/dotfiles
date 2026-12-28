@@ -61,3 +61,7 @@ cmd("SHIFT + bracketright", { "CTRL", "Next" })
 -- Zoom
 cmd("equal", { "CTRL", "equal" }, { "CTRL", "equal" }, { repeating = true })
 cmd("minus", { "CTRL", "minus" }, { "CTRL", "minus" }, { repeating = true })
+
+-- Cmd+click opens links in a new tab
+hl.bind("SUPER + mouse:272", function() send("CTRL", "mouse:272") end)
+hl.bind("SUPER + SHIFT + mouse:272", function() send("CTRL SHIFT", "mouse:272") end)

@@ -81,7 +81,7 @@ hl.bind(mainMod .. " + ALT + L", hl.dsp.window.move({ workspace = "r+1" }))
 hl.bind(mainMod .. " + ALT + H", hl.dsp.window.move({ workspace = "r-1" }))
 
 -------------------------------------------------------- MOUSE DRAG / RESIZE
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(mainMod .. " + ALT + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 ------------------------------------------------------- RESIZE ACTIVE (repeat)
