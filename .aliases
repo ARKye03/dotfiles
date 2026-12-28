@@ -1,0 +1,62 @@
+# Aliases shared with the macOS dotfiles; Linux-only ones live in .profile
+
+swapd() {
+  if [[ $PWD == */frontend ]]; then
+    cd ../backend
+  elif [[ $PWD == */backend ]]; then
+    cd ../frontend
+  else
+    echo "Not in frontend or backend directory"
+  fi
+}
+
+alias nzsh="pushd ~/.dotfiles/; nvim .zshrc; popd"
+alias ls="eza --group-directories-first --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
+alias lsa="eza -a --group-directories-first --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
+
+alias nrd="npm run dev"
+alias nrt="npm run test:run"
+alias nrl="npm run lint"
+alias npxtsc="npx tsc --noEmit"
+alias bund="bun dev"
+alias bunxu="bunx --bun"
+alias ytmp3="yt-dlp -x --audio-format mp3 --audio-quality 0 -o '~/Downloads/Music/%(title)s.%(ext)s'"
+
+alias gsu="git status -u"
+alias gmnoff="git merge --no-ff"
+alias sync_main="gsw main && gf && ggpull"
+
+clean_originals() {
+  fd --glob '*.original.md' --type f --exec sh -c 'printf "Deleting: %s\n" "$1"; rm -- "$1"' _ {}
+}
+
+# tildepath <path>... [1]: print paths with ~; a trailing 1 also copies them
+tildepath() {
+  local copy=0 n=$#
+  if [ "$n" -gt 1 ] && [ "${@: -1}" = "1" ]; then
+    copy=1
+    set -- "${@:1:$((n-1))}"
+  fi
+  local out
+  out=$(realpath "$@" | sed "s|^$HOME|~|")
+  printf '%s\n' "$out"
+  [ "$copy" = 1 ] && printf '%s' "$out" | wl-copy
+}
+
+gcx() {
+  local root
+  root=$(git rev-parse --git-dir 2>/dev/null) || { echo "not a git repo"; return 1; }
+  local f="$root/info/exclude"
+  mkdir -p "$root/info"
+  local p
+  for p in 'CLAUDE.md' 'CLAUDE.local.md' '.claude/' 'AGENTS.md'; do
+    grep -qxF -- "$p" "$f" 2>/dev/null || print -- "$p" >>"$f"
+  done
+  # already-tracked files must be untracked to take effect
+  git rm -r --cached --quiet --ignore-unmatch CLAUDE.md CLAUDE.local.md .claude AGENTS.md
+  echo "excluded locally in $(git rev-parse --show-toplevel)"
+}
+
+alias zcw="cd .claude/worktrees/"
+ccommit() { claude --model haiku -p "/commit" "$@" }
+cpush() { claude --model haiku -p "/commit --push" "$@" }
