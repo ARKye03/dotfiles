@@ -51,6 +51,9 @@ inner-gaps = 5
 outer-gaps = 5
 
 # ----------------------------------------------------------------- DECORATION
+[decorations]
+decoration-mode = "force-server-side" # no title bars, as in Hyprland
+
 [decorations.border]
 thickness = 2
 radius = 0
