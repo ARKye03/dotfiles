@@ -62,6 +62,14 @@ cmd("SHIFT + bracketright", { "CTRL", "Next" })
 cmd("equal", { "CTRL", "equal" }, { "CTRL", "equal" }, { repeating = true })
 cmd("minus", { "CTRL", "minus" }, { "CTRL", "minus" }, { repeating = true })
 
+-- Cmd+Delete moves files to the trash, as in Finder; other apps get the key unchanged
+local file_managers = { ["org.gnome.Nautilus"] = true, thunar = true, Thunar = true }
+hl.bind("SUPER + BackSpace", function()
+    local win = hl.get_active_window()
+    if not win then return end
+    if file_managers[win.class] then send("", "Delete") else send("SUPER", "BackSpace") end
+end)
+
 -- Cmd+click opens links in a new tab
 hl.bind("SUPER + mouse:272", function() send("CTRL", "mouse:272") end)
 hl.bind("SUPER + SHIFT + mouse:272", function() send("CTRL SHIFT", "mouse:272") end)
