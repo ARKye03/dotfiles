@@ -32,9 +32,11 @@ variant = ",intl"
 natural-scrolling = true
 click-method = "clickfinger"
 
-# MacBook Pro A1706 display (fht only has whole-number scales; Hyprland uses 1.6)
+# MacBook Pro A1706 display: fht only has whole-number scales, so a lower mode stands in for Hyprland's 1.6.
+# Scale 2 also crashes marka (gpui sets a zero-width viewport when the scale changes before configure).
 [outputs.eDP-1]
-scale = 2
+mode = "1600x1000"
+scale = 1
 
 # -------------------------------------------------------------------- GENERAL
 [general]
