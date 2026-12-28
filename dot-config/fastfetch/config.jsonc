@@ -75,7 +75,9 @@
       "key": " ",
     },
     {
-      "type": "battery",
+      "type": "command",
+      // UPower, as in Marka: the battery module reports charge against the original capacity
+      "text": "upower -i /org/freedesktop/UPower/devices/DisplayDevice | awk -F': +' '/state:/{s=$2} /time to/{t=\", \"$2} /percentage:/{p=$2} END{printf \"%.0f%% (%s%s)\", p, s, t}'",
       "key": "󱈑 ",
     },
     "poweradapter",
