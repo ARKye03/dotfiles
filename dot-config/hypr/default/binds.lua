@@ -45,6 +45,10 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("/usr/bin/playerctl play-pause"))
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("/usr/bin/playerctl next"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("/usr/bin/playerctl previous"))
 
+-- MacBook keyboard backlight
+hl.bind("XF86KbdBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -qd '*kbd_backlight' set +10%"), { locked = true, repeating = true })
+hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("brightnessctl -qd '*kbd_backlight' set 10%-"), { locked = true, repeating = true })
+
 ------------------------------------------------------------------- MOVE FOCUS
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
