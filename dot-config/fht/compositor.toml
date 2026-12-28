@@ -66,7 +66,7 @@ Super-Ctrl-r = "reload-config"
 
 # Apps
 Super-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- alacritty" }
-Super-Shift-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- warp-terminal" }
+Super-Shift-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- zellij terminal" }
 Super-w = { action = "run-command", arg = "/usr/bin/uwsm app -- brave" }
 Super-m = { action = "run-command", arg = "/usr/bin/uwsm app -- alacritty --class floatcritty -e /usr/bin/ncmpcpp -c ~/.ncmpcpp/config" }
 Super-e = { action = "run-command", arg = "/usr/bin/uwsm app -- nautilus" }
