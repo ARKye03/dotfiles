@@ -578,3 +578,4 @@ mousebinds {
         bind "Middle" app_first=true { MessagePlugin "file:~/.config/zellij/plugins/vibetty.wasm" { name "middle-click"; }; }
     }
 }
+show_startup_tips false
