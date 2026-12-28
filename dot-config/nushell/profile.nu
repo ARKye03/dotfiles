@@ -1,5 +1,5 @@
 # Core
-alias snvim = sudo -E nvim
+alias snvim = sudoedit
 alias ndev = nvim .
 
 def pushdir [dir: string, cmd: string, args?: string] {

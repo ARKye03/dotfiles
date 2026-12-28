@@ -1,7 +1,7 @@
 #! /usr/bin/env bash
 
 # Core
-alias snvim="sudo -E nvim"
+alias snvim="sudoedit"
 alias ndev="nvim ."
 
 #Arch Linux Aliases
