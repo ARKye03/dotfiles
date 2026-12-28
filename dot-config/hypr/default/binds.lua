@@ -5,7 +5,7 @@ local mainMod = "SUPER"
 --------------------------------------------------------------------- APP BINDS
 -- Terminals
 hl.bind(mainMod .. " + Return",         hl.dsp.exec_cmd("/usr/bin/uwsm app -- alacritty"))
-hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("/usr/bin/uwsm app -- warp-terminal"))
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("/usr/bin/uwsm app -- zellij terminal"))
 
 -- Browser
 hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("/usr/bin/uwsm app -- brave"))
