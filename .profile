@@ -10,8 +10,74 @@ alias pacin="sudo pacman -S --noconfirm"
 alias yacin="yay -S --noconfirm"
 alias pacre="sudo pacman -Rns"
 alias yacre="yay -Rns"
-alias paclean='sudo pacman -Qdtq | sudo pacman -Rns - ; sudo fstrim -av'
-alias pacache="sudo pacman -Scc --noconfirm && yay -Scc --noconfirm"
+function _pac_say() {
+	if [ -t 1 ]; then
+		printf '\033[1;%sm%s\033[0m %s\n' "$1" "$2" "$3"
+	else
+		printf '%s %s\n' "$2" "$3"
+	fi
+}
+function _pac_size() {
+	numfmt --to=iec-i --suffix=B --format=%.1f "${1:-0}"
+}
+# Remove orphans (previewed, one prompt), then trim SSDs
+function paclean() {
+	local orphans targets count total reply
+	orphans=$(pacman -Qdtq)
+	if [ -z "$orphans" ]; then
+		_pac_say 32 "✓" "No orphaned packages"
+	else
+		# Removal also takes dependencies, so preview pacman's full target list
+		targets=$(printf '%s\n' "$orphans" | pacman -Rs --print --print-format '%s %n %v' -) || return
+		count=$(printf '%s\n' "$targets" | wc -l)
+		total=$(printf '%s\n' "$targets" | awk '{ s += $1 } END { printf "%.0f", s }')
+		_pac_say 34 "::" "$count to remove, $(_pac_size "$total")"
+		printf '%s\n' "$targets" | sort -rn |
+			numfmt --to=iec-i --suffix=B --format=%.1f |
+			awk '{ printf "   %9s  %s %s\n", $1, $2, $3 }'
+		printf 'Remove? [Y/n] '
+		read -r reply || return
+		case $reply in
+		"" | [Yy]*)
+			printf '%s\n' "$orphans" | sudo pacman -Rns --noconfirm - >/dev/null || return
+			_pac_say 32 "✓" "Removed $count, freed $(_pac_size "$total")"
+			;;
+		*) _pac_say 33 "-" "Packages kept" ;;
+		esac
+	fi
+
+	reply=$(sudo fstrim -av) || return
+	printf '%s\n' "$reply" | while IFS= read -r total; do
+		[ -n "$total" ] && _pac_say 32 "✓" "Trimmed ${total%% \(*}"
+	done
+	return 0
+}
+# Empty the pacman and yay caches, without prompting
+function pacache() {
+	local dir=/var/cache/pacman/pkg aur="${XDG_CACHE_HOME:-$HOME/.cache}/yay" before after count err
+	sudo -v || return
+	if [ -e /var/lib/pacman/db.lck ]; then
+		_pac_say 31 "✗" "pacman is running (/var/lib/pacman/db.lck exists)" >&2
+		return 1
+	fi
+	before=$(sudo du -sbc "$dir" "$aur" 2>/dev/null | awk 'END { print $1 }')
+	count=$(find "$dir" -maxdepth 1 -name '*.pkg.tar*' ! -name '*.sig' | wc -l)
+
+	# pacman can't remove download dirs left by interrupted runs
+	sudo find "$dir" -mindepth 1 -maxdepth 1 -type d -name 'download-*' -exec rm -rf {} + || return
+	# Not --noconfirm: it answers -Scc with the default, which is No
+	# Its prompts go to stderr, so show that only on failure
+	if ! err=$(yes | sudo pacman -Scc 2>&1 >/dev/null); then
+		printf '%s\n' "$err" >&2
+		return 1
+	fi
+	if [ -n "$(find "$aur" -mindepth 1 -maxdepth 1 -type d 2>/dev/null)" ]; then
+		yay -Scca --noconfirm >/dev/null || return
+	fi
+
+	after=$(sudo du -sbc "$dir" "$aur" 2>/dev/null | awk 'END { print $1 }')
+	_pac_say 32 "✓" "Cleared $count cached packages, freed $(_pac_size $((before - after))) ($(_pac_size "$after") left)"
+}
 
 #AstroNvim Aliases
 alias avzsh="nvim ~/.dotfiles/.zshrc"
