@@ -30,3 +30,5 @@ stow --dotfiles --no-folding .
 ```
 
 Remember that if Stow finds a file that already exists, it will not overwrite it.
+
+On a MacBookPro14,2, also run the [suspend fixes](public/mbp14-2/README.md).

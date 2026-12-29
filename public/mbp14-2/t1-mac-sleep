@@ -1,0 +1,85 @@
+#!/bin/bash
+# S3 suspend fixes for the MacBookPro14,2 (T1). Delete this file to undo.
+# Thunderbolt: firmware cuts its power in S3, which stalls resume ~100 s and kills USB-C.
+#   Remove the controllers before sleep, rescan after. From omacom/omarchy#11570.
+# Touch Bar: stays dark until ASOC.SOCW(1) tells the T1 the host is awake.
+#   Only safe after resume; at driver probe it can freeze the machine.
+
+[[ $2 == suspend && $(</sys/power/mem_sleep) == *'[deep]'* ]] || exit 0
+
+RETRY=t1-mac-sleep-rescan
+XHCI_WANT=3
+log() { logger -t t1-mac-sleep -- "$*"; }
+xhci() { ls /sys/bus/pci/drivers/xhci_hcd | grep -c '^0000'; }
+
+mounted_under() {
+  local b
+  for b in /sys/class/block/*; do
+    [[ $(readlink -f "$b") == "$1"/* ]] || continue
+    lsblk -nro MOUNTPOINTS "/dev/${b##*/}" | grep -q . && return 0
+  done
+  return 1
+}
+
+pre() {
+  local nhi up root roots=() dev i
+  systemctl stop "$RETRY.service" 2>/dev/null
+  sync
+
+  for nhi in /sys/bus/pci/drivers/thunderbolt/0000:*; do
+    [[ -e $nhi ]] || continue
+    up=$(dirname "$(dirname "$(readlink -f "$nhi")")")
+    root=$(dirname "$up")
+    if mounted_under "$up"; then
+      log "kept ${up##*/}: mounted disk behind it, expect a slow resume"
+      continue
+    fi
+    echo 1 >"$up/remove" && roots+=("$root") && log "removed ${up##*/}"
+  done
+
+  # Spurious wakes from these cut sleep short, and short sleeps leave USB-C dead.
+  for dev in /sys/devices/pci0000:00/0000:*; do
+    [[ $(<"$dev/class") == 0x0604* && -e $dev/power/wakeup ]] && echo disabled >"$dev/power/wakeup"
+  done
+  for dev in /sys/bus/usb/devices/*; do
+    [[ -e $dev/idProduct && $(<"$dev/idVendor"):$(<"$dev/idProduct") == 05ac:8600 ]] &&
+      echo disabled >"$dev/power/wakeup"
+  done
+
+  for root in "${roots[@]}"; do
+    for ((i = 0; i < 50; i++)); do
+      [[ $(<"$root/power/runtime_status") == suspended ]] && break
+      sleep 0.1
+    done
+  done
+}
+
+post() {
+  if modprobe acpi_call; then
+    echo '\_SB.PCI0.XHC1.RHUB.ASOC.SOCW 0x1' >/proc/acpi/call
+    log "SOCW(1) returned $(tr -d '\0' </proc/acpi/call)"
+  else
+    log "acpi_call missing, Touch Bar will stay dark"
+  fi
+
+  echo 1 >/sys/bus/pci/rescan
+  sleep 1
+  log "xhci controllers after rescan: $(xhci)/$XHCI_WANT"
+  (($(xhci) >= XHCI_WANT)) && return
+  # Separate unit: anything backgrounded here dies with the hook.
+  systemd-run --quiet --no-block --collect --unit="$RETRY" /bin/bash -c "
+    for i in 1 2 3 4 5; do
+      sleep 2
+      echo 1 >/sys/bus/pci/rescan
+      sleep 1
+      n=\$(ls /sys/bus/pci/drivers/xhci_hcd | grep -c '^0000')
+      logger -t t1-mac-sleep \"retry \$i: xhci \$n/$XHCI_WANT\"
+      ((n >= $XHCI_WANT)) && exit 0
+    done"
+}
+
+case $1 in
+  pre) pre ;;
+  post) post ;;
+esac
+exit 0

@@ -1,0 +1,57 @@
+--- a/brcmfmac/Makefile
++++ b/brcmfmac/Makefile
+@@ -51,12 +51,3 @@
+ brcmfmac-$(CONFIG_ACPI) += \
+ 		acpi.o
+ 
+-ifeq ($(CONFIG_BRCMFMAC),m)
+-obj-m += wcc/
+-obj-m += cyw/
+-obj-m += bca/
+-else
+-brcmfmac-$(CONFIG_BRCMFMAC) += wcc/core.o
+-brcmfmac-$(CONFIG_BRCMFMAC) += cyw/core.o
+-brcmfmac-$(CONFIG_BRCMFMAC) += bca/core.o
+-endif
+--- a/brcmfmac/pcie.c
++++ b/brcmfmac/pcie.c
+@@ -726,9 +726,34 @@
+ }
+ 
+ 
++/*
++ * 5 GHz on this board needs discrete FEM control (ChipCommon chipcontrol bit 4).
++ * Apple EFI sets it at boot, S3 loses it, and the firmware never restores it.
++ * From omacom/omarchy-pkgs#5619.
++ */
++static void brcmf_pcie_mbp142_femctrl(struct brcmf_pciedev_info *devinfo)
++{
++	struct pci_dev *pdev = devinfo->pdev;
++	u32 val;
++
++	if (pdev->subsystem_vendor != PCI_VENDOR_ID_APPLE ||
++	    pdev->subsystem_device != 0x0157)
++		return;
++
++	brcmf_pcie_select_core(devinfo, BCMA_CORE_CHIPCOMMON);
++	val = READCC32(devinfo, chipcontrol);
++	pci_info(pdev, "chipcontrol 0x%08x, FEM control bit %s\n", val,
++		 val & BIT(4) ? "already set" : "was lost, restoring");
++	if (!(val & BIT(4)))
++		WRITECC32(devinfo, chipcontrol, val | BIT(4));
++}
++
++
+ static int brcmf_pcie_enter_download_state(struct brcmf_pciedev_info *devinfo)
+ {
+ 	if (devinfo->ci->chip == BRCM_CC_43602_CHIP_ID) {
++		brcmf_pcie_mbp142_femctrl(devinfo);
++
+ 		brcmf_pcie_select_core(devinfo, BCMA_CORE_ARM_CR4);
+ 		brcmf_pcie_write_reg32(devinfo, BRCMF_PCIE_ARMCR4REG_BANKIDX,
+ 				       5);
+--- a/Kbuild
++++ b/Kbuild
+@@ -0,0 +1,2 @@
++subdir-ccflags-$(CONFIG_BRCMDBG) += -DDEBUG
++obj-m += brcmfmac/

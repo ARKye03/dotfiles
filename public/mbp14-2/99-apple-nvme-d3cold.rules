@@ -1,0 +1,2 @@
+# Apple NVMe never wakes from D3cold, so resume from suspend hangs.
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x106b", ATTR{device}=="0x2003", ATTR{d3cold_allowed}="0"
