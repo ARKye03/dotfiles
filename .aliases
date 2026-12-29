@@ -49,11 +49,11 @@ gcx() {
   local f="$root/info/exclude"
   mkdir -p "$root/info"
   local p
-  for p in 'CLAUDE.md' 'CLAUDE.local.md' '.claude/' 'AGENTS.md'; do
+  for p in 'CLAUDE.md' 'CLAUDE.local.md' '.claude/' 'AGENTS.md' '/skills-lock.json'; do
     grep -qxF -- "$p" "$f" 2>/dev/null || print -- "$p" >>"$f"
   done
   # already-tracked files must be untracked to take effect
-  git rm -r --cached --quiet --ignore-unmatch CLAUDE.md CLAUDE.local.md .claude AGENTS.md
+  git rm -r --cached --quiet --ignore-unmatch CLAUDE.md CLAUDE.local.md .claude AGENTS.md :/skills-lock.json
   echo "excluded locally in $(git rev-parse --show-toplevel)"
 }
 
