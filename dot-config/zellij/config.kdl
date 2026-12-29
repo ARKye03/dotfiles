@@ -502,8 +502,8 @@ terminal {
     font "FiraCode Nerd Font Mono"
     ligatures true
     cursor_style "bar"
-    // Warp's 13pt at 110% zoom
-    font_size 14.3
+    // Warp's 13pt at 100% zoom
+    font_size 13
     padding 8
     // The theme uses Mantle as the background; Warp uses Base
     theme {
