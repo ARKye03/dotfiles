@@ -173,6 +173,9 @@ Super-Shift-6 = { action = "run-command", arg = "marka capture window" }
 Super-Shift-7 = { action = "run-command", arg = "marka toggle capture" }
 Super-Ctrl-Escape = { action = "run-command", arg = "marka capture stop" }
 Super-Ctrl-Up = { action = "run-command", arg = "marka -t overview" }
+# Close only. fht has no working layer-shells query, so focusing the overview doubles as the "is it open" check.
+# No effect until fht runs keybinds over exclusive layer-shells.
+Super-Ctrl-Down = { action = "run-command", arg = "fht-compositor ipc action focus-layer-shell marka.overview && marka -t overview" }
 
 # macOS-style Cmd shortcuts (see ../hypr/cmd.lua)
 Super-c = { action = "run-command", arg = "~/.dotfiles/scripts/fht-cmd c" }

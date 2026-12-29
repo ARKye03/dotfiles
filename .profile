@@ -204,7 +204,7 @@ alias stowd="stow -R --dotfiles --no-folding ."
 add-skill() {
 	[ $# -eq 1 ] && eval "set -- $1"
 	case $1 in npx | pnpx | bunx) shift ;; esac
-	pnpx "$@" -y -p -a claude-code
+	bunx --bun "$@" -y -p -a claude-code
 }
 
 alias claude-sonnet="claude --model sonnet"
