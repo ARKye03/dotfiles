@@ -1,0 +1,12 @@
+--- a/apple-touchbar.c
++++ b/apple-touchbar.c
+@@ -278,7 +278,8 @@
+ 
+ 	kfree(buf);
+ 
+-	return rc;
++	/* Both request types return the byte count; callers expect 0 on success. */
++	return rc < 0 ? rc : 0;
+ }
+ 
+ static int appletb_set_tb_disp(struct appletb_device *tb_dev,

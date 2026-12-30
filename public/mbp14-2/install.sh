@@ -20,6 +20,21 @@ sudo udevadm control --reload
 sudo udevadm trigger --settle --action=add /sys/bus/pci/devices/0000:01:00.0
 sudo install -Dm755 "$here/t1-mac-sleep" -t /usr/lib/systemd/system-sleep/
 
+tb_src=/usr/src/apple-ib-drv-0.1
+tb_patch=$here/apple-ib-drv/touchbar-keys-after-resume.patch
+if [[ ! -d $tb_src ]]; then
+  echo "Touch Bar driver not found in $tb_src, install it and re-run this." >&2
+elif patch -d "$tb_src" -p1 -R --dry-run -sf <"$tb_patch" >/dev/null; then
+  echo "Touch Bar driver is already patched, skipping."
+else
+  sudo patch -d "$tb_src" -p1 <"$tb_patch"
+  sudo dkms build --force apple-ib-drv/0.1
+  sudo dkms install --force apple-ib-drv/0.1
+  # The initramfs may carry a copy of the old driver.
+  sudo mkinitcpio -P
+  echo "Reboot to load the patched Touch Bar driver. Do not modprobe -r it, that can hang."
+fi
+
 if [[ -n $(dkms status "$name/$ver") ]]; then
   echo "$name/$ver is already in DKMS, skipping."
   exit 0
