@@ -3,7 +3,7 @@ ZPLUGINS=${${(%):-%x}:A:h}/arks-zsh.zsh
 P10K_DIR=${XDG_DATA_HOME:-$HOME/.local/share}/powerlevel10k
 
 typeset -U path fpath
-path=($HOME/.local/bin $HOME/.cargo/bin $HOME/.bun/bin $path)
+path=($HOME/.blood/bin $HOME/.local/bin $HOME/.cargo/bin $HOME/.bun/bin $path)
 export EDITOR=${EDITOR:-nvim}
 
 # Must stay near the top: nothing above may print or read input
