@@ -17,7 +17,7 @@ riverctl map normal Super+Shift R spawn "$HOME/.config/river/init"
 riverctl map normal Super C close
 
 # Browser
-riverctl map normal Super W spawn '/usr/bin/uwsm app -- brave --enable-features=UseOzonePlatform --ozone-platform=wayland --use-gl=desktop'
+riverctl map normal Super W spawn '/usr/bin/uwsm app -- brave'
 
 # Utils
 riverctl map normal Super M spawn "/usr/bin/uwsm app -- alacritty --class floatcritty -e /usr/bin/ncmpcpp -c $HOME/.ncmpcpp/config"
