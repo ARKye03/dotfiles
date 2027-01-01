@@ -243,7 +243,7 @@ match-app-id = ["^(.*[Nn]autilus.*)$", "^(.*[Tt]hunar.*)$"]
 open-on-workspace = 3
 
 [[rules]]
-match-app-id = ["^([Dd]iscord)$", "^(org.telegram.desktop)$", "^([Ss]lack)"]
+match-app-id = ["^([Dd]iscord)$", "^(org.telegram.desktop)$", "^([Ss]lack)", "^(com.rtosta.zapzap)$"]
 match-title = ["^(.*WhatsApp.*)$"]
 open-on-workspace = 4
 
