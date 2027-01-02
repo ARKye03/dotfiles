@@ -123,12 +123,6 @@ hl.window_rule({
     workspace = 5,
 })
 
-hl.window_rule({
-    name  = "zapzap-workspace",
-    match = { class = "^(com.rtosta.zapzap)$" },
-    workspace = 5,
-})
-
 ------------------------------------------------------- Mail / office (ws 6)
 hl.window_rule({
     name  = "libreoffice-workspace",

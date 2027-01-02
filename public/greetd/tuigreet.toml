@@ -1,0 +1,43 @@
+[session]
+# Used until a session is picked with F3, then the last one is remembered.
+command = "uwsm start -e -D fht-compositor -N fht-compositor -- fht-compositor"
+sessions_dirs = ["/usr/local/share/wayland-sessions", "/usr/share/wayland-sessions"]
+
+[display]
+show_time = true
+time_format = "%A %d %B  %H:%M"
+greeting = "Welcome back"
+show_title = true
+custom_title = " Arch Linux "
+battery = true
+
+[remember]
+default_user = "markye"
+username = true
+user_session = true
+
+[secret]
+mode = "characters"
+characters = "*"
+
+[layout]
+width = 60
+window_padding = 1
+container_padding = 2
+prompt_padding = 1
+
+[power]
+shutdown = "systemctl poweroff"
+reboot = "systemctl reboot"
+
+[theme]
+border = "blue"
+title = "magenta"
+text = "white"
+time = "cyan"
+greet = "magenta"
+prompt = "green"
+input = "white"
+action = "gray"
+button = "yellow"
+container = "black"

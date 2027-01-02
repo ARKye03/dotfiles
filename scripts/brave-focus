@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Open links in Brave and focus it. fht-compositor only honours activation requests backed by a
 # valid xdg-activation token, which terminals don't pass along; its IPC has no such check.
-# BRAVE picks the build: brave (default) or brave-origin.
+# BRAVE picks the build: brave-origin (default) or brave.
 set -u
 
-brave=${BRAVE:-brave}
+brave=${BRAVE:-brave-origin}
 app_id=$brave
 [ "$brave" = brave ] && app_id=brave-browser
 

@@ -15,7 +15,6 @@ SDL_VIDEODRIVER = "wayland"
 CLUTTER_BACKEND = "wayland"
 QT_AUTO_SCREEN_SCALE_FACTOR = "1"
 QT_QPA_PLATFORM = "wayland;xcb"
-QT_QPA_PLATFORMTHEME = "qt6ct"
 WARP_ENABLE_WAYLAND = "1"
 ELECTRON_OZONE_PLATFORM_HINT = "wayland"
 
@@ -244,7 +243,7 @@ match-app-id = ["^(.*[Nn]autilus.*)$", "^(.*[Tt]hunar.*)$"]
 open-on-workspace = 3
 
 [[rules]]
-match-app-id = ["^([Dd]iscord)$", "^(org.telegram.desktop)$", "^([Ss]lack)", "^(com.rtosta.zapzap)$"]
+match-app-id = ["^([Dd]iscord)$", "^(org.telegram.desktop)$", "^([Ss]lack)"]
 match-title = ["^(.*WhatsApp.*)$"]
 open-on-workspace = 4
 

@@ -29,3 +29,8 @@ $env.SOUND_FONT = "/usr/share/soundfonts/FluidR3_GM.sf2"
 $env.OTHER_OPTS = "-a pipewire -m alsa_seq -r 48000"
 systemctl --user start fluidsynth.service
 ```
+
+- Go back to SDDM if greetd breaks (from a TTY, then reboot)
+```sh
+sudo pacman -S sddm && sudo systemctl disable greetd && sudo systemctl enable sddm
+```
