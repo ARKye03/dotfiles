@@ -15,7 +15,7 @@ sudo systemctl disable sddm && sudo systemctl enable greetd
 If login fails, press Ctrl+Alt+F2, log in and go back:
 
 ```sh
-sudo systemctl disable greetd && sudo systemctl enable sddm && sudo reboot
+sudo pacman -S --needed sddm && sudo systemctl disable greetd && sudo systemctl enable sddm && sudo reboot
 ```
 
 F3 picks the session, F12 opens the power menu. On the Touch Bar you may need to hold Fn.
