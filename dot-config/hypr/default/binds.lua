@@ -8,7 +8,7 @@ hl.bind(mainMod .. " + Return",         hl.dsp.exec_cmd("/usr/bin/uwsm app -- al
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("/usr/bin/uwsm app -- zellij terminal"))
 
 -- Browser
-hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("/usr/bin/uwsm app -- brave"))
+hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("/usr/bin/uwsm app -- brave-origin"))
 
 -- Utils
 hl.bind(mainMod .. " + M",         hl.dsp.exec_cmd("/usr/bin/uwsm app -- alacritty --class floatcritty -e /usr/bin/ncmpcpp -c ~/.ncmpcpp/config"))

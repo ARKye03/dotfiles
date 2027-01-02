@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 # Open links in Brave and focus it. fht-compositor only honours activation requests backed by a
 # valid xdg-activation token, which terminals don't pass along; its IPC has no such check.
+# BRAVE picks the build: brave (default) or brave-origin.
 set -u
 
+brave=${BRAVE:-brave}
+app_id=$brave
+[ "$brave" = brave ] && app_id=brave-browser
+
 id=$(fht-compositor ipc -j windows 2>/dev/null |
-  jq -r '[.[] | select(."app-id" == "brave-browser")] | (map(select(.focused)) + .)[0].id // empty' 2>/dev/null)
+  jq -r --arg app_id "$app_id" '[.[] | select(."app-id" == $app_id)] | (map(select(.focused)) + .)[0].id // empty' 2>/dev/null)
 
 # No arguments means a new window, which fht already focuses.
-if [ $# -eq 0 ] || [ -z "$id" ]; then exec brave "$@"; fi
+if [ $# -eq 0 ] || [ -z "$id" ]; then exec "$brave" "$@"; fi
 
-brave "$@" && fht-compositor ipc action focus-window --window-id "$id"
+"$brave" "$@" && fht-compositor ipc action focus-window --window-id "$id"

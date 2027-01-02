@@ -71,13 +71,14 @@ disable = false
 
 # ---------------------------------------------------------------------- BINDS
 [keybinds]
+XF86Fn = { action = "run-command", arg = "marka tap emoji" } # Fn twice: emoji picker
 Super-Shift-q = "quit"
 Super-Ctrl-r = "reload-config"
 
 # Apps
 Super-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- alacritty" }
 Super-Shift-Return = { action = "run-command", arg = "/usr/bin/uwsm app -- zellij terminal" }
-Super-Alt-w = { action = "run-command", arg = "/usr/bin/uwsm app -- brave" }
+Super-Alt-w = { action = "run-command", arg = "/usr/bin/uwsm app -- brave-origin" }
 Super-m = { action = "run-command", arg = "/usr/bin/uwsm app -- alacritty --class floatcritty -e /usr/bin/ncmpcpp -c ~/.ncmpcpp/config" }
 Super-e = { action = "run-command", arg = "/usr/bin/uwsm app -- nautilus" }
 Super-Shift-e = { action = "run-command", arg = "/usr/bin/uwsm app -- thunar" }
@@ -231,7 +232,7 @@ is-focused = false
 opacity = 0.9
 
 [[rules]]
-match-app-id = ["^(.*[Bb]rave-browser.*)$"]
+match-app-id = ["^(.*[Bb]rave-(browser|origin).*)$"]
 open-on-workspace = 1
 
 [[rules]]

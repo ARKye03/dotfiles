@@ -32,7 +32,7 @@ hl.window_rule({
 ----------------------------------------------------------------- Brave (ws 2)
 hl.window_rule({
     name  = "brave-workspace",
-    match = { class = "^(.*[Bb]rave-browser.*)$" },
+    match = { class = "^(.*[Bb]rave-(browser|origin).*)$" },
     workspace = 2,
 })
 
@@ -278,6 +278,6 @@ hl.window_rule({
 
 hl.window_rule({
     name  = "brave-no_blur",
-    match = { class = "^(.*[Bb]rave-browser.*)$" },
+    match = { class = "^(.*[Bb]rave-(browser|origin).*)$" },
     no_blur = true,
 })

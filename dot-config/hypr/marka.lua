@@ -9,6 +9,7 @@ hl.bind("SUPER + ALT + V",     hl.dsp.exec_cmd("marka toggle clipboard"),      {
 hl.bind("Caps_Lock",     hl.dsp.exec_cmd("marka osd capslock"),          { release = true, locked = true })
 hl.bind("SUPER + CTRL + Q",     hl.dsp.exec_cmd("marka-lock"),                  { release = true })
 hl.bind("SUPER + ALT + P",     hl.dsp.exec_cmd("marka -t colourpicker"),       { release = true })
+hl.bind("XF86Fn",              hl.dsp.exec_cmd("marka tap emoji"),             { release = true }) -- Fn twice: emoji picker
 
 --
 local function overview(open)
